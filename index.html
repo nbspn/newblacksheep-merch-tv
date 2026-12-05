@@ -32,6 +32,8 @@
                        (12 px/sec).
   v1.0.3  2026-12-05  Header caption "Scan to order online" kept on one line (was
                        wrapping to four). Message bar speed 12 -> 18 px/sec.
+  v1.0.4  2026-12-05  Message bar text centred the same way as the TV bar (line
+                       height), so it sits in the middle of the bar.
 =============================================================================
 -->
 <html lang="en">
@@ -62,7 +64,8 @@
   .card.qr .qrText { font-size: 3.2vh; font-weight: bold; color: #1F4E78; margin-top: 1.5vh; line-height: 1.2; }
   #empty { display: none; padding: 6vh 4vw; font-size: 3.4vh; text-align: center; }
   #ticker { flex: 0 0 auto; box-sizing: border-box; height: 10vh; background: #1F4E78; border-top: 0.6vh solid #FF6600; overflow: hidden; position: relative; } /* v1.0.2 height 10vh, same as the TV bar */
-  #tickerText { position: absolute; top: 0; left: 0; height: 9.4vh; display: flex; align-items: center; white-space: nowrap; will-change: left; font: bold 5.5vh Arial, Helvetica, sans-serif; color: #fff; } /* v1.0.2 bold 5.5vh text, centred in the bar; JS moves via left */
+  #tickerText { position: absolute; top: 0; left: 0; height: 9.4vh; line-height: 9.4vh; white-space: nowrap; will-change: left; font: bold 5.5vh Arial, Helvetica, sans-serif; color: #fff; } /* v1.0.4 text centred by line height, same method as the TV bar; JS moves via left */
+  #tickerText .piece { display: inline-block; position: relative; top: 0.22em; }  /* v1.0.4 moves the text down to the middle of the bar (measured) */
   #tickerText .sep { color: #FF6600; padding: 0 1.2em; }
   #tickerText .logo { height: 8vh; width: calc(8vh * 165 / 172); vertical-align: middle; margin: 0 0.9em 0 0; position: relative; top: -0.3vh; } /* v1.0.2 logo 8vh, as on the TV */
 </style>
@@ -91,7 +94,7 @@ var STORE_URL = 'https://sites.google.com/view/newblacksheepmerch/home';
 var REFRESH_MINUTES = 5;     // how often product data is checked
 var RELOAD_HOURS = 6;        // full page reload
 var SCROLL_PX_PER_SEC = 40;  // product scroll speed
-var TICKER_PX_PER_SEC = 32;  // v1.0.3 message bar speed (was 12; 25 was too fast)
+var TICKER_PX_PER_SEC = 18;  // v1.0.3 message bar speed (was 12; 25 was too fast)
 var MESSAGES = [
   'Scan the code to order online',
   'Black Sheep merch: shirts, hats and jerseys',
