@@ -24,6 +24,9 @@
  CHANGELOG
    v1.0.0  2026-12-05  First version: products from the merch store, scrolling list,
                        QR code, and scrolling message bar.
+  v1.0.1  2026-12-05  Message bar: slower scroll (25 -> 12 px/sec), text centred
+                       vertically, bar height reduced (9vh -> 7vh), smaller logo.
+                       Product scroll speed unchanged.
 =============================================================================
 -->
 <html lang="en">
@@ -53,10 +56,10 @@
   .card.qr svg.qr { width: 30vh; height: 30vh; display: block; }
   .card.qr .qrText { font-size: 3.2vh; font-weight: bold; color: #1F4E78; margin-top: 1.5vh; line-height: 1.2; }
   #empty { display: none; padding: 6vh 4vw; font-size: 3.4vh; text-align: center; }
-  #ticker { flex: 0 0 auto; height: 9vh; background: #1F4E78; border-top: 0.6vh solid #FF6600; overflow: hidden; position: relative; }
-  #tickerText { position: absolute; top: 0; left: 0; height: 100%; display: flex; align-items: center; white-space: nowrap; will-change: transform; font-size: 3.4vh; color: #fff; }
+  #ticker { flex: 0 0 auto; height: 7vh; background: #1F4E78; border-top: 0.6vh solid #FF6600; overflow: hidden; position: relative; } /* v1.0.1 height 9vh -> 7vh */
+  #tickerText { position: absolute; top: 50%; left: 0; transform: translateY(-50%); display: flex; align-items: center; white-space: nowrap; will-change: left; font-size: 3.2vh; line-height: 1; color: #fff; } /* v1.0.1 vertically centred, JS moves via left */
   #tickerText .sep { color: #FF6600; padding: 0 1.4em; }
-  #tickerText .logo { height: 7.5vh; width: auto; margin: 0 0.9em 0 0; }
+  #tickerText .logo { height: 5.5vh; width: auto; margin: 0 0.9em 0 0; } /* v1.0.1 logo 7.5vh -> 5.5vh */
 </style>
 </head>
 <body>
@@ -83,7 +86,7 @@ var STORE_URL = 'https://sites.google.com/view/newblacksheepmerch/home';
 var REFRESH_MINUTES = 5;     // how often product data is checked
 var RELOAD_HOURS = 6;        // full page reload
 var SCROLL_PX_PER_SEC = 40;  // product scroll speed
-var TICKER_PX_PER_SEC = 25;  // message bar speed (slowed from 55)
+var TICKER_PX_PER_SEC = 12;  // v1.0.1 message bar speed (was 25; slowed from 55)
 var MESSAGES = [
   'Scan the code to order online',
   'Black Sheep merch: shirts, hats and jerseys',
@@ -181,7 +184,7 @@ function frame(t) {
     tickerX -= TICKER_PX_PER_SEC * dt;
     if (copyW > 0 && -tickerX >= copyW) tickerX += copyW;
     if (tickerX === scroller.clientWidth && copyW === 0) tickerX = scroller.clientWidth;
-    tickerEl.style.transform = 'translateX(' + tickerX + 'px)';
+    tickerEl.style.left = tickerX + 'px'; // v1.0.1 move with left so the vertical centring transform stays
   }
   requestAnimationFrame(frame);
 }
