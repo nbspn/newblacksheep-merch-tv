@@ -36,6 +36,7 @@
                        height), so it sits in the middle of the bar. Bar text
                        moved down to the middle (measured).
   v1.0.5  2026-12-05  Header QR code shown again (it had no size and was 0 px wide).
+  v1.0.6  2026-12-05  Message bar speed 18 -> 30 px/sec.
 =============================================================================
 -->
 <html lang="en">
@@ -96,7 +97,7 @@ var STORE_URL = 'https://sites.google.com/view/newblacksheepmerch/home';
 var REFRESH_MINUTES = 5;     // how often product data is checked
 var RELOAD_HOURS = 6;        // full page reload
 var SCROLL_PX_PER_SEC = 40;  // product scroll speed
-var TICKER_PX_PER_SEC = 30;  // v1.0.3 message bar speed (was 12; 25 was too fast)
+var TICKER_PX_PER_SEC = 30;  // v1.0.6 message bar speed (was 18; 25 was too fast before, 12 too slow)
 var MESSAGES = [
   'Scan the code to order online',
   'Black Sheep merch: shirts, hats and jerseys',
