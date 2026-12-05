@@ -33,7 +33,9 @@
   v1.0.3  2026-12-05  Header caption "Scan to order online" kept on one line (was
                        wrapping to four). Message bar speed 12 -> 18 px/sec.
   v1.0.4  2026-12-05  Message bar text centred the same way as the TV bar (line
-                       height), so it sits in the middle of the bar.
+                       height), so it sits in the middle of the bar. Bar text
+                       moved down to the middle (measured).
+  v1.0.5  2026-12-05  Header QR code shown again (it had no size and was 0 px wide).
 =============================================================================
 -->
 <html lang="en">
@@ -47,7 +49,7 @@
   #header { flex: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 1.2vh 2vw; background: #1F4E78; border-bottom: 0.6vh solid #FF6600; }
   #header .title { font-size: 4.2vh; font-weight: bold; color: #FFD700; }
   #qrBox { display: flex; align-items: center; gap: 1.2vw; }
-  #qrBox img { height: 13vh; width: 13vh; background: #fff; padding: 0.6vh; border-radius: 0.8vh; }
+  #qrBox img, #qrBox svg.qr { display: block; flex: 0 0 auto; height: 13vh; width: 13vh; background: #fff; padding: 0.6vh; border-radius: 0.8vh; box-sizing: border-box; } /* v1.0.5 header QR (inline SVG) was 0 px wide */
   #qrBox .qrText { font-size: 2.4vh; line-height: 1.3; text-align: right; white-space: nowrap; } /* v1.0.3 caption on one or two lines, no 4-line wrap */
   #scroller { flex: 1 1 auto; position: relative; overflow: hidden; }
   #track { position: absolute; left: 0; right: 0; top: 0; will-change: transform; }
